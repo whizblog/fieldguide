@@ -1,0 +1,49 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getPosts, formatDate, time, money } from '../../lib/content.js';
+import { withBase } from '../../lib/paths.js';
+import { renderMarkdown } from '../../../lib/markdown.mjs';
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post, posts },
+  }));
+}
+const { post, posts } = Astro.props;
+import Sketch from '../../components/Sketch.astro';
+const related = post.metadata.related.map((slug) =>
+  posts.find((p) => p.slug === slug),
+);
+---
+
+<Layout title={post.title} description={post.summary}>
+  <section class="container guide-detail">
+    <a class="back" href={withBase('/')}>
+      Back to the fieldguide
+    </a>
+    <div class="guide-detail-grid">
+      <aside class="guide-specimen">
+        <Sketch kind={post.metadata.icon} />
+        <span class="habitat">{post.metadata.habitat}</span>
+        <h2>{post.metadata.bestFor}</h2>
+        <p>A small wonder of the everyday city.</p>
+      </aside>
+      <article>
+        <span class="eyebrow">FIELD NOTES / {post.metadata.habitat}</span>
+        <h1>{post.title}</h1>
+        <p class="dek">{post.summary}</p>
+        <div class="prose" set:html={renderMarkdown(post.content)} />
+        <section class="related-places">
+          <h2>Keep looking</h2>
+          {related.map((p) => (
+            <a href={withBase('/places/' + p.slug + '/')}>
+              {p.title}
+              <span>{p.metadata.habitat}</span>
+            </a>
+          ))}
+        </section>
+      </article>
+    </div>
+  </section>
+</Layout>

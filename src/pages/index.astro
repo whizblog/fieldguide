@@ -1,0 +1,96 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Sketch from '../components/Sketch.astro';
+import { getPosts } from '../lib/content.js';
+import { withBase } from '../lib/paths.js';
+const posts = (await getPosts()).sort((a, b) => a.title.localeCompare(b.title));
+---
+
+<Layout>
+  <div class="guide-shell container" id="collection">
+    <aside class="guide-sidebar">
+      <div class="guide-mark" aria-hidden="true">
+        ✳
+      </div>
+      <p class="eyebrow">
+        A GUIDE TO
+        <br />
+        THE EVERYDAY CITY
+      </p>
+      <p>
+        Places worth noticing.
+        <br />
+        Details worth keeping.
+      </p>
+      <div data-controls hidden>
+        <label class="search-label" for="guide-search">
+          Find something
+        </label>
+        <input
+          id="guide-search"
+          type="search"
+          placeholder="Bench, rain, street…"
+        />
+        <div class="controls guide-filters">
+          {['all', 'Green space', 'Street', 'Shared space'].map((c) => (
+            <button
+              type="button"
+              data-group="habitat"
+              data-filter={c}
+              aria-pressed={c === 'all'}
+            >
+              {c === 'all' ? 'All places' : c}
+            </button>
+          ))}
+        </div>
+        <p class="result-count" data-results aria-live="polite"></p>
+      </div>
+      <p class="guide-sidebar-note">
+        Not a map of where to go.
+        <br />A guide to what to see.
+      </p>
+    </aside>
+    <section class="guide-content">
+      <div class="guide-heading">
+        <span class="eyebrow">OBSERVATIONS FROM THE BUILT WORLD</span>
+        <h1>
+          The city is full
+          <br />
+          of small wonders.
+        </h1>
+        <p>
+          A fieldguide to the ordinary places that make a neighborhood feel like
+          somewhere.
+        </p>
+      </div>
+      <div class="guide-grid">
+        {posts.map((p) => (
+          <article
+            class="guide-card"
+            data-entry
+            data-habitat={p.metadata.habitat}
+          >
+            <a
+              href={withBase('/places/' + p.slug + '/')}
+              class="sketch-link"
+              aria-label={'Explore ' + p.title}
+            >
+              <Sketch kind={p.metadata.icon} />
+            </a>
+            <div>
+              <span class="habitat">{p.metadata.habitat}</span>
+              <h2>
+                <a href={withBase('/places/' + p.slug + '/')}>{p.title}</a>
+              </h2>
+              <p>{p.summary}</p>
+              <span class="best-for">{p.metadata.bestFor}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="empty" data-empty hidden>
+        Nothing in the guide matches this search. Try another word or category.
+      </p>
+    </section>
+  </div>
+</Layout>

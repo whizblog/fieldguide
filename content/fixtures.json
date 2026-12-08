@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "fieldguide-pocket-park",
+    "title": "The pocket park",
+    "summary": "A small patch of green that changes the pace of a street.",
+    "content": "## A pause in the street\n\nA pocket park makes room for a different kind of time. It may be no bigger than a building plot, but a tree, a seat, and a view can make it feel generous.\n\n### Look for\n\n- A place to sit in sun and shade.\n- An entrance that feels open from the pavement.\n- Planting that creates a sense of shelter.\n\n### Try this\n\nNotice how people use the edges before they use the centre. A well-placed seat often matters more than an elaborate plan.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-28T09:00:00Z",
+    "tags": ["starter-fieldguide"],
+    "metadata": {
+      "starter": "fieldguide",
+      "kind": "place",
+      "habitat": "Green space",
+      "bestFor": "A five-minute pause",
+      "icon": "park",
+      "related": ["fieldguide-public-bench", "fieldguide-rain-garden"]
+    }
+  },
+  {
+    "slug": "fieldguide-rain-garden",
+    "title": "The rain garden",
+    "summary": "A planted hollow that gives rain somewhere useful to go.",
+    "content": "## Follow the water\n\nA rain garden collects runoff in a shallow planted area. It makes an ordinary weather event visible in the life of a street.\n\n### Look for\n\nA gap in the kerb, a gentle change in level, and plants suited to alternating wet and dry conditions.\n\n### A useful question\n\nWhere does the water go next? Good urban details often become clearer on a rainy day.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-25T09:00:00Z",
+    "tags": ["starter-fieldguide"],
+    "metadata": {
+      "starter": "fieldguide",
+      "kind": "place",
+      "habitat": "Green space",
+      "bestFor": "A rainy-day walk",
+      "icon": "rain",
+      "related": ["fieldguide-pocket-park"]
+    }
+  },
+  {
+    "slug": "fieldguide-cycle-street",
+    "title": "The slow street",
+    "summary": "A street that makes slower movement feel natural.",
+    "content": "## Read the street\n\nA slow street changes the invitation made by a road. Narrower entries, trees, and generous crossing points can make walking and cycling feel like ordinary choices.\n\n### Look for\n\nThe width of the carriageway, the distance between crossings, and whether a person can see and be seen at a junction.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-22T09:00:00Z",
+    "tags": ["starter-fieldguide"],
+    "metadata": {
+      "starter": "fieldguide",
+      "kind": "place",
+      "habitat": "Street",
+      "bestFor": "Noticing movement",
+      "icon": "street",
+      "related": ["fieldguide-corner-shop", "fieldguide-public-bench"]
+    }
+  },
+  {
+    "slug": "fieldguide-public-bench",
+    "title": "The public bench",
+    "summary": "A small piece of public infrastructure with a large job.",
+    "content": "## A seat is an invitation\n\nA bench says that you may stay. Its position can turn a view, a doorway, or afternoon sun into a shared place.\n\n### Look for\n\nA comfortable back, a useful view, and enough space beside the bench for people with different access needs.\n\n### Try this\n\nCompare a seat facing the street with one facing away. Which gets used, and at what time?",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-19T09:00:00Z",
+    "tags": ["starter-fieldguide"],
+    "metadata": {
+      "starter": "fieldguide",
+      "kind": "place",
+      "habitat": "Shared space",
+      "bestFor": "Watching a place work",
+      "icon": "bench",
+      "related": ["fieldguide-pocket-park", "fieldguide-shared-courtyard"]
+    }
+  },
+  {
+    "slug": "fieldguide-corner-shop",
+    "title": "The corner shop",
+    "summary": "A doorway that gives a neighborhood a daily rhythm.",
+    "content": "## More than a transaction\n\nA small shop can be a landmark, a meeting place, and a source of local knowledge. The threshold between inside and outside does much of the work.\n\n### Look for\n\nWindows you can see through, a readable entrance, and small signs of care at the edge of the pavement.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-16T09:00:00Z",
+    "tags": ["starter-fieldguide"],
+    "metadata": {
+      "starter": "fieldguide",
+      "kind": "place",
+      "habitat": "Street",
+      "bestFor": "Finding a local rhythm",
+      "icon": "shop",
+      "related": ["fieldguide-cycle-street"]
+    }
+  },
+  {
+    "slug": "fieldguide-shared-courtyard",
+    "title": "The shared courtyard",
+    "summary": "An outdoor room made by the buildings around it.",
+    "content": "## Between public and private\n\nA shared courtyard offers an intermediate scale: smaller than a park, more collective than a garden.\n\n### Look for\n\nA clear invitation, places to sit, and enough variety for different people to use the space without competing for it.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-13T09:00:00Z",
+    "tags": ["starter-fieldguide"],
+    "metadata": {
+      "starter": "fieldguide",
+      "kind": "place",
+      "habitat": "Shared space",
+      "bestFor": "Reading the edges",
+      "icon": "courtyard",
+      "related": ["fieldguide-public-bench", "fieldguide-pocket-park"]
+    }
+  }
+]
