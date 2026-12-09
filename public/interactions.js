@@ -11,6 +11,8 @@ if (controls) {
     for (const entry of entries) {
       entry.hidden = !(
         entry.textContent.toLocaleLowerCase().includes(query) &&
+        (!document.getElementById('observed-only').checked ||
+          entry.querySelector('[data-observed]').checked) &&
         Object.entries(choices).every(
           ([group, value]) =>
             value === 'all' ||
@@ -38,5 +40,6 @@ if (controls) {
       update();
     });
   search?.addEventListener('input', update);
+  document.addEventListener('task:filter', update);
   update();
 }

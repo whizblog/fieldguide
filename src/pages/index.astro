@@ -9,9 +9,6 @@ const posts = (await getPosts()).sort((a, b) => a.title.localeCompare(b.title));
 <Layout>
   <div class="guide-shell container" id="collection">
     <aside class="guide-sidebar">
-      <div class="guide-mark" aria-hidden="true">
-        ✳
-      </div>
       <p class="eyebrow">
         A GUIDE TO
         <br />
@@ -51,17 +48,14 @@ const posts = (await getPosts()).sort((a, b) => a.title.localeCompare(b.title));
       </p>
     </aside>
     <section class="guide-content">
-      <div class="guide-heading">
-        <span class="eyebrow">OBSERVATIONS FROM THE BUILT WORLD</span>
-        <h1>
-          The city is full
-          <br />
-          of small wonders.
-        </h1>
-        <p>
-          A fieldguide to the ordinary places that make a neighborhood feel like
-          somewhere.
-        </p>
+      <div class="task-bar">
+        <h1>Urban field index</h1>
+        <div class="task-tools">
+          <label>
+            <input id="observed-only" type="checkbox" /> Observed places
+          </label>
+          <button id="export-observations">Export field notes</button>
+        </div>
       </div>
       <div class="guide-grid">
         {posts.map((p) => (
@@ -84,6 +78,22 @@ const posts = (await getPosts()).sort((a, b) => a.title.localeCompare(b.title));
               </h2>
               <p>{p.summary}</p>
               <span class="best-for">{p.metadata.bestFor}</span>
+              <label class="observation-check">
+                <input
+                  type="checkbox"
+                  data-observed={p.slug}
+                  data-title={p.title}
+                />{' '}
+                Observed
+              </label>
+              <label class="field-note">
+                Field note
+                <textarea
+                  rows="2"
+                  data-field-note={p.slug}
+                  aria-label={'Observation for ' + p.title}
+                ></textarea>
+              </label>
             </div>
           </article>
         ))}
@@ -93,4 +103,9 @@ const posts = (await getPosts()).sort((a, b) => a.title.localeCompare(b.title));
       </p>
     </section>
   </div>
+  <script
+    is:inline
+    type="module"
+    src={withBase('/workspace.js?v=task2')}
+  ></script>
 </Layout>
